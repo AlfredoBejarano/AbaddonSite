@@ -1,238 +1,107 @@
-body, html {
-    border: 0;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
     margin: 0;
-    padding: 0;    
     padding: 0;
     height: 100%;
-    color: #F9F9F9;
+    width: 100%;
+    color: #575757;
+    background-color: #000000;
     overflow: hidden;
-    background-color: #000;
-    font-family: 'Open Sans', sans-serif;
 }
 
+body {
+    background-image:
+        radial-gradient(ellipse 72% 52% at 50% 52%, rgba(36, 36, 36, 0.32) 0%, rgba(12, 12, 12, 0.14) 52%, rgba(0, 0, 0, 0.9) 100%),
+        linear-gradient(180deg, #000000 0%, #060606 30%, #121212 68%, #1e1e1e 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 
+.container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: grid;
+    grid-template-rows: minmax(4.5rem, 1fr) auto minmax(4.5rem, 1fr);
+    justify-items: center;
+    align-items: center;
+    padding: 1.5rem;
+}
 
-nav.navbar {        
-    height: 64px;
+.logo {
+    grid-row: 2;
+    display: block;
+    width: min(86vw, 720px);
+    max-height: 62vh;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.95));
+    user-select: none;
+}
+
+.socials {
+    grid-row: 3;
+    align-self: center;
     display: flex;
-    padding: 8px 8px 0px 8px;
-    text-align: center;
-    justify-content: space-between;
-}
-
-a.nav-link {  
-    width: 50%;
-    text-align: center;  
-    font-size: 32px;
-}
-
-a {
-    color: #F9F9F9;
-    font-style: none;
-    text-decoration: none;
-    transform-style: preserve-3d;
-    transition-delay: .1s;
-    transition-duration: .2s;
-    transition-property: all;
-    transition-timing-function: cubic-bezier(.4,0,.2,1);    
-}
-
-a:hover {
-    color: #cc181e;
-}
-
-img.albumart {
-    width: 100%;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 1);
-}
-
-div.stores {
-    width: 100%;
-    display: flex;    
-    justify-content: space-between;    
+    align-items: center;
+    justify-content: center;
+    gap: 2.25rem;
 }
 
 a.media-links {
-    margin-top: 8px;
-    width: 100%;
-    text-align: center;  
-    font-size: 32px;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #575757;
+    text-decoration: none;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.95));
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-a.media-links#amazon:hover {
-    color: #ff9900;
+a.media-links svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    fill: currentColor;
 }
 
-a.media-links#fb:hover {
+a.media-links#itunes svg {
+    width: 2.05rem;
+    height: 2.05rem;
+}
+
+a.media-links:hover,
+a.media-links:focus-visible {
+    transform: translateY(-2px);
+    outline: none;
+}
+
+a.media-links#fb:hover,
+a.media-links#fb:focus-visible {
     color: #4267b2;
 }
 
-a.media-links#itunes:hover {
-    color: #FF2F56;
+a.media-links#instagram:hover,
+a.media-links#instagram:focus-visible {
+    color: #e1306c;
 }
 
-a.media-links#spotify:hover {
-    color: #2EBD59;
+a.media-links#itunes:hover,
+a.media-links#itunes:focus-visible {
+    color: #ff2f56;
 }
 
-h3 {
-    padding-bottom: 8px;
-    margin: 0px 8px 0px 0px;    
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 1);
+a.media-links#spotify:hover,
+a.media-links#spotify:focus-visible {
+    color: #2ebd59;
 }
 
-img.bg {
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    position: inherit;
-    filter: blur(6px);
-    -webkit-filter: blur(6px);
-    object-fit: fill;
-}
-
-@media (orientation: portrait) {    
-
-    img.band {
-        left: 0;
-        position: fixed;
-        object-fit: cover;
-        z-index: 2;
-        width: 100%;
-        height: auto;
-        bottom: 0;
-        right: 0;
-    }
-
-    div.blackstar {
-        width: 70%;    
-        margin: 0px 15% 8px 15%;        
-        text-align: center;    
-        padding: 8px;
-        display: block;
-        position: fixed; 
-        top: 0;
-        z-index: 4;
-    }   
-     
-    img.logo {
-        z-index: 3;
-        width: 90%;    
-        margin: 0px 5% 10% 5%;
-        text-align: center;    
-        padding: 8px;
-        display: block;
-        position: fixed; 
-        bottom: 0;   
-    }
-
-    img.angel {
-        filter: blur(1px);
-        -webkit-filter: blur(1px);
-        left: 0;
-        position: fixed;
-        object-fit: cover;
-        z-index: 1;
-        width: 100%;
-        height: auto;
-        bottom: 0;
-        right: 0;
-    }      
-}
-
-@media (orientation: landscape) {
-
-    div.blackstar {
-        width: 20%;
-        margin: 0px 40% 8px 40%;
-        text-align: center;
-        padding: 8px;
-        display: block;
-        position: fixed;
-        z-index: 4;
-        bottom: 0;
-    }
-
-    img.logo {
-        width: 36%;    
-        margin: 0px 32% 8px 32%;
-        text-align: center;    
-        padding: 8px;    
-        z-index: 3;
-        position: fixed; 
-        top: 0;   
-    }
-
-    img.band {
-        left: 0;
-        position: fixed;
-        z-index: 2;
-        width: auto;
-        height: 75%;
-        bottom: 0;
-        right: 0;
-        margin: 0px auto 0px auto;
-    }
-
-    img.angel {
-        filter: blur(1px);
-        -webkit-filter: blur(1px);
-        left: 0;
-        position: fixed;
-        z-index: 1;
-        width: auto;
-        height: 80%;
-        bottom: 0;
-        right: 0;
-        margin: 0px auto 0px auto;
-    }
-}
-
-@media only screen and (min-width: 1000px) {
-
-    div.blackstar {
-        width: 15%;
-        margin: 0px 42% 8px 42%;
-        text-align: center;
-        padding: 8px;
-        display: block;
-        position: fixed;
-        z-index: 4;
-        bottom: 0;
-    }
-
-    img.logo {
-        width: 36%;    
-        margin: 0px 32% 8px 32%;
-        text-align: center;    
-        padding: 8px;    
-        z-index: 2;
-        position: fixed; 
-        top: 0;   
-    }
-
-    img.band {
-        left: 0;
-        position: fixed;
-        z-index: 3;
-        width: auto;
-        height: 75%;
-        bottom: 0;
-        right: 0;
-        margin: 0px auto 0px auto;
-    }
-
-    img.angel {
-        filter: blur(1px);
-        -webkit-filter: blur(1px);
-        left: 0;
-        position: fixed;
-        z-index: 1;
-        width: auto;
-        height: 80%;
-        bottom: 0;
-        right: 0;
-        margin: 0px auto 0px auto;
-    }   
+a.media-links#youtube:hover,
+a.media-links#youtube:focus-visible {
+    color: #cc181e;
 }
